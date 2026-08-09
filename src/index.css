@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --volc-blue: #1668ff;
+  --volc-cyan: #00d6b9;
+  --volc-orange: #ff6a3c;
+  --volc-bg-light: #f7f8fa;
+  --volc-bg-dark: #0d1117;
+  --volc-surface-light: #ffffff;
+  --volc-surface-dark: #161b22;
+  --volc-border-light: #e5e7eb;
+  --volc-border-dark: #30363d;
+  --volc-text-light: #1f2937;
+  --volc-text-dark: #e6edf3;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--volc-bg-light);
+  color: var(--volc-text-light);
+  transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+}
+
+html.dark body {
+  background-color: var(--volc-bg-dark);
+  color: var(--volc-text-dark);
+}
+
+#root {
+  height: 100%;
+}
+
+/* Volcengine scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 104, 255, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 104, 255, 0.45);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(0, 214, 185, 0.25);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 214, 185, 0.45);
+}
+
+/* CodeMirror custom theme overrides */
+.cm-editor {
+  height: 100%;
+  font-family: "JetBrains Mono", "SF Mono", "Fira Code", Consolas, monospace;
+  font-size: 14px;
+  outline: none !important;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.cm-gutters {
+  border-right: 1px solid var(--volc-border-light);
+  background: var(--volc-surface-light);
+}
+
+html.dark .cm-gutters {
+  border-right-color: var(--volc-border-dark);
+  background: var(--volc-surface-dark);
+}
+
+.cm-activeLineGutter {
+  background: rgba(22, 104, 255, 0.08);
+}
+
+html.dark .cm-activeLineGutter {
+  background: rgba(0, 214, 185, 0.08);
+}
+
+.cm-activeLine {
+  background: rgba(22, 104, 255, 0.04);
+}
+
+html.dark .cm-activeLine {
+  background: rgba(0, 214, 185, 0.04);
+}
+
+/* Mobile virtual keyboard adjustment */
+@media (max-width: 768px) {
+  .cm-editor {
+    font-size: 13px;
+  }
+}
