@@ -1,0 +1,17 @@
+{
+  "name": "萤火 Firefly",
+  "short_name": "萤火",
+  "description": "手机里的一点光，随身写代码：编辑、预览、导入 GitHub 项目",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#26251e",
+  "icons": [
+    {
+      "src": "/firefly.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

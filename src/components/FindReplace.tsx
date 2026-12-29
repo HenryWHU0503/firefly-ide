@@ -41,10 +41,8 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
       return;
     }
     const selection = view?.state.selection.main.from ?? 0;
-    const current = matches.findIndex((pos) => pos > selection);
-    const idx = current === -1 ? 0 : current;
-    setMatchIndex(idx === 0 && matches[idx] < selection ? matches.length : idx);
-    setMatchIndex(Math.max(1, Math.min(matches.length, idx === -1 ? 1 : idx + 1)));
+    const current = matches.findIndex((pos) => pos >= selection);
+    setMatchIndex(current === -1 ? 1 : current + 1);
   }, [getMatches, view]);
 
   useEffect(() => {
@@ -117,8 +115,9 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
     let index = 0;
     while ((index = source.indexOf(query, index)) !== -1) {
       changes.push({ from: index, to: index + findText.length, insert: replaceText });
-      index += Math.max(1, replaceText.length);
-      if (replaceText.length === 0) index += findText.length;
+      // Advance in *original* coordinates by the matched length; using the
+      // replacement length here produced overlapping/missed matches.
+      index += Math.max(1, findText.length);
     }
     if (changes.length === 0) return;
     view.dispatch({ changes });
@@ -141,7 +140,7 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-14 z-[60] border-t border-[var(--volc-border-light)] bg-[var(--volc-surface-light)] p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] dark:border-[var(--volc-border-dark)] dark:bg-[var(--volc-surface-dark)]">
+    <div className="fixed inset-x-0 bottom-0 z-[60] pb-[env(safe-area-inset-bottom)] border-t border-[var(--volc-border-light)] bg-[var(--volc-surface-light)] p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] dark:border-[var(--volc-border-dark)] dark:bg-[var(--volc-surface-dark)]">
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <Search size={18} className="text-[var(--volc-blue)] dark:text-[var(--volc-cyan)]" />
@@ -149,13 +148,13 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
             查找与替换
           </span>
           {matchCount > 0 && (
-            <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">
+            <span className="ml-auto text-xs text-stone-500 dark:text-stone-400">
               {matchIndex} / {matchCount}
             </span>
           )}
           <button
             onClick={onClose}
-            className="ml-2 flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5"
+            className="ml-2 flex h-8 w-8 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-white/5"
           >
             <X size={18} />
           </button>
@@ -173,13 +172,13 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
             />
             <button
               onClick={handleFindPrev}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600 transition-colors active:scale-95 dark:bg-white/5 dark:text-gray-300"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-600 transition-colors active:scale-95 dark:bg-white/5 dark:text-stone-300"
             >
               <ChevronUp size={18} />
             </button>
             <button
               onClick={handleFindNext}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600 transition-colors active:scale-95 dark:bg-white/5 dark:text-gray-300"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-600 transition-colors active:scale-95 dark:bg-white/5 dark:text-stone-300"
             >
               <ChevronDown size={18} />
             </button>
@@ -202,19 +201,19 @@ export default function FindReplace({ view, isOpen, onClose }: FindReplaceProps)
             </button>
             <button
               onClick={handleReplaceAll}
-              className="flex h-10 shrink-0 items-center rounded-lg bg-[var(--volc-blue)] px-3 text-sm font-medium text-white transition-colors active:scale-95 dark:bg-[var(--volc-cyan)] dark:text-black"
+              className="flex h-10 shrink-0 items-center rounded-lg bg-[var(--volc-blue)] px-3 text-sm font-medium text-white transition-colors hover:bg-[#d04200] active:scale-95"
             >
               全部
             </button>
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+        <label className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
           <input
             type="checkbox"
             checked={caseSensitive}
             onChange={(e) => setCaseSensitive(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300 text-[var(--volc-blue)] focus:ring-[var(--volc-blue)] dark:text-[var(--volc-cyan)]"
+            className="h-4 w-4 rounded border-stone-300 text-[var(--volc-blue)] focus:ring-[var(--volc-blue)] dark:text-[var(--volc-cyan)]"
           />
           区分大小写
         </label>

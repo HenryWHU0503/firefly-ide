@@ -1,4 +1,4 @@
-import { Completion } from '@codemirror/autocomplete';
+import { Completion, snippet } from '@codemirror/autocomplete';
 
 export interface CodeSnippet {
   label: string;
@@ -9,16 +9,16 @@ export interface CodeSnippet {
 
 export const jsSnippets: readonly CodeSnippet[] = [
   { label: 'console.log', detail: '输出日志', insert: 'console.log("$1")' },
-  { label: 'function', detail: '函数声明', insert: 'function ${1:name}(${2:args}) {\n  $3\n}' },
-  { label: 'arrow', detail: '箭头函数', insert: 'const ${1:name} = (${2:args}) => {\n  $3\n}' },
+  { label: 'function', detail: '函数声明', insert: 'function ${1:name}(${2:args}) {\n  ${0}\n}' },
+  { label: 'arrow', detail: '箭头函数', insert: 'const ${1:name} = (${2:args}) => {\n  ${0}\n}' },
   { label: 'if', detail: 'if 语句', insert: 'if (${1:condition}) {\n  $2\n}' },
-  { label: 'for', detail: 'for 循环', insert: 'for (let ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++) {\n  $3\n}' },
-  { label: 'forEach', detail: 'forEach 循环', insert: '${1:array}.forEach((${2:item}) => {\n  $3\n})' },
+  { label: 'for', detail: 'for 循环', insert: 'for (let ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++) {\n  ${0}\n}' },
+  { label: 'forEach', detail: 'forEach 循环', insert: '${1:array}.forEach((${2:item}) => {\n  ${0}\n})' },
   { label: 'try', detail: 'try/catch', insert: 'try {\n  $1\n} catch (error) {\n  $2\n}' },
   { label: 'setTimeout', detail: '定时器', insert: 'setTimeout(() => {\n  $2\n}, ${1:1000})' },
   { label: 'addEventListener', detail: '事件监听', insert: '${1:element}.addEventListener("${2:click}", (${3:event}) => {\n  $4\n})' },
   { label: 'querySelector', detail: 'DOM 选择', insert: 'document.querySelector("$1")' },
-  { label: 'async', detail: '异步函数', insert: 'async function ${1:name}(${2:args}) {\n  $3\n}' },
+  { label: 'async', detail: '异步函数', insert: 'async function ${1:name}(${2:args}) {\n  ${0}\n}' },
   { label: 'fetch', detail: '网络请求', insert: 'fetch("$1")\n  .then(res => res.json())\n  .then(data => {\n    $2\n  })' },
 ];
 
@@ -50,12 +50,13 @@ export const selfClosingTags = new Set([
   'link', 'meta', 'param', 'source', 'track', 'wbr',
 ]);
 
-export function snippetsToCompletions(snippets: readonly CodeSnippet[], from?: number): Completion[] {
+export function snippetsToCompletions(snippets: readonly CodeSnippet[]): Completion[] {
   return snippets.map((s) => ({
     label: s.label,
     detail: s.detail,
     type: 'snippet',
-    apply: s.insert,
+    // snippet() interprets $1 / ${1:name} as tab stops instead of literal text
+    apply: snippet(s.insert),
     boost: 50,
   }));
 }

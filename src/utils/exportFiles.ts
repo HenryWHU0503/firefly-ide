@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import { EditorFile } from './fileHelpers';
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -9,19 +8,34 @@ function downloadBlob(blob: Blob, filename: string) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export async function exportSingleFile(file: EditorFile) {
-  const blob = new Blob([file.content], { type: 'text/plain;charset=utf-8' });
-  downloadBlob(blob, file.name);
+  downloadBlob(new Blob([file.content], { type: 'text/plain;charset=utf-8' }), file.name.split('/').pop() ?? file.name);
 }
 
+/** Zip preserving folder structure — unzip onto any static host to deploy. */
 export async function exportProjectZip(files: EditorFile[], projectName = 'mobile-ide-project') {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
-  files.forEach((file) => {
-    zip.file(file.name, file.content);
-  });
+  const seen = new Set<string>();
+  for (const file of files) {
+    let name = file.name;
+    let n = 1;
+    while (seen.has(name.toLowerCase())) {
+      const dot = file.name.lastIndexOf('.');
+      name = dot > 0 ? `${file.name.slice(0, dot)}-${n}${file.name.slice(dot)}` : `${file.name}-${n}`;
+      n++;
+    }
+    seen.add(name.toLowerCase());
+    if (file.content.startsWith('data:image/')) {
+      zip.file(name, file.content.split(',')[1] ?? '', { base64: true });
+    } else {
+      zip.file(name, file.content);
+    }
+  }
   const blob = await zip.generateAsync({ type: 'blob' });
-  downloadBlob(blob, `${projectName}.zip`);
+  const safeName = projectName.replace(/[\\/:*?"<>|]/g, '-').trim() || 'firefly-project';
+  downloadBlob(blob, `${safeName}.zip`);
 }

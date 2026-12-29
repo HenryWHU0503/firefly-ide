@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Mobile IDE</title>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn/dist/MapleMono-CN-Regular/result.css" />
-    <script type="module">
-      if (import.meta.hot?.on) {
-        import.meta.hot.on('vite:error', (error) => {
-          if (error.err) {
-            console.error(
-              [error.err.message, error.err.frame].filter(Boolean).join('\n'),
-            )
-          }
-        })
-      }
+    <link rel="icon" type="image/svg+xml" href="/firefly.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="萤火（Firefly）：手机里的一点光，随身写代码。支持多文件项目、GitHub 公开仓库导入、实时预览与分享。" />
+    <meta name="theme-color" content="#26251e" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>萤火 · 手机里的一点光，随身写代码</title>
+    <script>
+      // Apply saved theme before first paint to avoid a flash
+      try {
+        var s = JSON.parse(localStorage.getItem('mobile-ide:settings-v2') || '{}');
+        var dark = s.themeMode === 'dark' ||
+          (s.themeMode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
     </script>
   </head>
   <body>
