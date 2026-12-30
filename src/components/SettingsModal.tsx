@@ -188,7 +188,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             <input
               value={githubRepo}
               onChange={(e) => setSetting({ githubRepo: e.target.value })}
-              placeholder="owner/repo，如 HenryWHU0503/mobile-ide"
+              placeholder="owner/repo，如 HenryWHU0503/firefly-ide"
               className="w-full rounded-lg border border-[var(--volc-border-light)] bg-[var(--volc-bg-light)] px-3 py-2.5 font-mono text-sm outline-none focus:border-[var(--volc-blue)] dark:border-[var(--volc-border-dark)] dark:bg-[var(--volc-bg-dark)]"
             />
             <input
@@ -254,8 +254,8 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             <p>{t('aboutTechP')}</p>
             <p>
               GitHub：{' '}
-              <a href="https://github.com/HenryWHU0503/mobile-ide" target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--volc-blue)] underline-offset-2 hover:underline dark:text-[var(--volc-cyan)]">
-                HenryWHU0503/mobile-ide
+              <a href="https://github.com/HenryWHU0503/firefly-ide" target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-[var(--volc-blue)] underline-offset-2 hover:underline dark:text-[var(--volc-cyan)]">
+                HenryWHU0503/firefly-ide
               </a>
             </p>
           </div>

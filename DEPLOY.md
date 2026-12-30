@@ -115,7 +115,7 @@ certbot 会自动改 nginx 配置加 443 并设置自动续期。宝塔版：站
 ```bash
 # 首次
 cd /var/www
-git clone https://github.com/HenryWHU0503/mobile-ide.git
+git clone https://github.com/HenryWHU0503/firefly-ide.git
 cd mobile-ide
 npm install
 npm run build
