@@ -3,6 +3,8 @@ import { X, Github, Loader2, LayoutTemplate, FilePlus2, FolderPlus } from 'lucid
 import { PROJECT_TEMPLATES, ProjectTemplate } from '@/utils/templates';
 import { motion } from 'motion/react';
 import { useT } from '@/utils/i18n';
+import { AnimatedGroup, Tilt } from '@/components/motion-primitives';
+import { useThemeStore } from '@/hooks/useThemeStore';
 
 function Shell({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
@@ -45,6 +47,7 @@ export function NewFileDialog({ onClose, onCreate, onCreateFolder, onTemplate, i
   initialKind?: 'file' | 'folder';
 }) {
   const tr = useT();
+  const animations = useThemeStore((st) => st.animations);
   const [kind, setKind] = useState<'file' | 'folder'>(initialKind);
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -117,19 +120,20 @@ export function NewFileDialog({ onClose, onCreate, onCreateFolder, onTemplate, i
             {tr('templateLib')}
           </div>
           <p className="mt-1 text-xs text-stone-400">{tr('templateWarn')}</p>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <AnimatedGroup enabled={animations} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {PROJECT_TEMPLATES.map((t) => (
+              <Tilt key={t.id} enabled={animations} rotationFactor={5} className="h-full">
               <button
-                key={t.id}
                 onClick={() => onTemplate(t)}
-                className="rounded-xl border border-[var(--volc-border-light)] p-3 text-left transition hover:border-[#cfcdc4] hover:bg-[#fafaf7] active:scale-[0.98] dark:border-[var(--volc-border-dark)] dark:hover:bg-white/5"
+                className="h-full w-full rounded-xl border border-[var(--volc-border-light)] p-3 text-left transition hover:border-[#cfcdc4] hover:bg-[#fafaf7] hover:shadow-[0_10px_28px_-12px_rgba(38,37,30,0.35)] active:scale-[0.98] dark:border-[var(--volc-border-dark)] dark:hover:bg-white/5"
               >
                 <span className="block text-sm font-medium">{t.name}</span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-stone-400">{t.desc}</span>
                 <span className="mt-1.5 block font-mono text-[10px] text-stone-400">{t.files.map((f) => f.name).join(' · ')}</span>
               </button>
+              </Tilt>
             ))}
-          </div>
+          </AnimatedGroup>
         </>
       )}
     </Shell>

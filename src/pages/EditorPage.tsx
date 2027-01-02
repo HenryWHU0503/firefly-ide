@@ -32,6 +32,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import NumberFlow from '@number-flow/react';
 import { pushToGitHub } from '@/utils/githubPush';
 import { aiComplete } from '@/utils/aiComplete';
+import { BorderTrail, Magnetic, TextLoop, TextShimmer } from '@/components/motion-primitives';
 
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
@@ -493,6 +494,7 @@ export default function EditorPage() {
             <Github size={18} />
           </button>
           <ThemeToggle />
+          <Magnetic intensity={0.28} range={72} enabled={animations}>
           <button
             onClick={() => runTarget && setPreviewOpen((v) => !v)}
             disabled={!runTarget}
@@ -510,6 +512,7 @@ export default function EditorPage() {
             <Play size={16} fill="currentColor" />
             <span className="hidden sm:inline">{tr('run')}</span>
           </button>
+          </Magnetic>
           <button onClick={() => setFindReplaceOpen(true)} className={headerBtn} aria-label={tr('findReplace')} title={`${tr('findReplace')} (Ctrl+F)`}>
             <Search size={18} />
           </button>
@@ -646,6 +649,11 @@ export default function EditorPage() {
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-stone-400">
                   <FileCode size={48} className="opacity-40" />
                   <p className="text-base font-semibold"><span className="gradient-text">萤火</span> <span className="text-sm font-normal text-stone-400">· 没有打开的文件</span></p>
+                  <p className="h-5 text-[13px] text-stone-400">
+                    <TextLoop enabled={animations}>
+                      <span>{tr('tip1')}</span><span>{tr('tip2')}</span><span>{tr('tip3')}</span><span>{tr('tip4')}</span><span>{tr('tip5')}</span>
+                    </TextLoop>
+                  </p>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setNewFileOpen(true)}
@@ -672,10 +680,11 @@ export default function EditorPage() {
                   previewExpanded
                     ? 'absolute inset-0 z-30 flex min-h-0 flex-col bg-white dark:bg-[#1e1d18]'
                     : isDesktop
-                      ? 'flex min-h-0 w-1/2 shrink-0 flex-col border-l border-[var(--volc-border-light)] dark:border-[var(--volc-border-dark)]'
-                      : 'flex min-h-0 flex-1 flex-col border-t border-[var(--volc-border-light)] dark:border-[var(--volc-border-dark)]'
+                      ? 'relative flex min-h-0 w-1/2 shrink-0 flex-col border-l border-[var(--volc-border-light)] dark:border-[var(--volc-border-dark)]'
+                      : 'relative flex min-h-0 flex-1 flex-col border-t border-[var(--volc-border-light)] dark:border-[var(--volc-border-dark)]'
                 }
               >
+                <BorderTrail size={90} enabled={animations} />
                 <PreviewPanel
                   documentHtml={previewDoc}
                   entryName={runTarget.file.name}
@@ -706,7 +715,7 @@ export default function EditorPage() {
               <AlertCircle size={12} /><NumberFlow value={diagnostics.length} />
             </button>
             <span className="flex items-center gap-1">
-              {busy && <span className="animate-pulse text-[var(--volc-blue)]">{busy}</span>}
+              {busy && <TextShimmer enabled={animations}>{busy}</TextShimmer>}
               {savedAt && <><Check size={12} className="text-green-500" />{tr('saved')} {new Date(savedAt).toLocaleTimeString('zh-CN', { hour12: false })}</>}
             </span>
           </div>
